@@ -1,3 +1,4 @@
+import os
 import requests
 import pandas as pd
 
@@ -124,6 +125,16 @@ try:
         temp_min_absoluta=('metrics.temperature.min', 'min'),
     )
 
+    # --- GUARDADO EN FORMATO PARQUET (PYARROW) ---
+
+    # Crear la carpeta 'data' si no existe
+    os.makedirs('data', exist_ok=True)
+
+    # Guardar df_total y ambos resúmenes en formato Parquet usando PyArrow
+    df_total.to_parquet('data/df_total.parquet', engine='pyarrow', index=False)
+    resumen_ciudad.to_parquet('data/resumen_ciudad.parquet', engine='pyarrow', index=False)
+    resumen_anual.to_parquet('data/resumen_anual.parquet', engine='pyarrow', index=False)
+
     print(df_total.head())
     print(df_total.tail())
     print("\n" + informe)
@@ -133,6 +144,7 @@ try:
     print("\nRESUMEN ANUAL POR CIUDAD")
     print("========================")
     print(resumen_anual)
+    print("\nArchivos Parquet guardados correctamente en la carpeta 'data'.")
 
 except requests.exceptions.RequestException as e:
     print(f'Error en la petición: {e}')
